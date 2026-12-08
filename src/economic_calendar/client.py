@@ -19,10 +19,6 @@ from .exceptions import (
     RateLimitError,
 )
 
-DEFAULT_RAPIDAPI_HOST = (
-    "multilingual-economic-calendar-api-by-truedata.p.rapidapi.com"
-)
-
 
 def _join_list(value: Optional[Union[str, int, Sequence[Union[str, int]]]]) -> Optional[str]:
     if value is None:
@@ -39,12 +35,14 @@ class EconomicCalendarClient:
     -------
     ::
 
-        client = EconomicCalendarClient(api_key="YOUR_RAPIDAPI_KEY")
+        client = EconomicCalendarClient(
+            api_key="YOUR_RAPIDAPI_KEY",
+            rapidapi_host="YOUR_API_HOST.p.rapidapi.com",
+        )
         page = client.filter_events(date="today", importance="high", lang="en")
 
-    Sends ``X-RapidAPI-Key`` and ``X-RapidAPI-Host`` on every request.
-
-    Environment variables: ``RAPIDAPI_KEY``, ``RAPIDAPI_HOST``.
+    Both values are shown in the RapidAPI code snippets panel. If omitted, they
+    are read from the ``RAPIDAPI_KEY`` and ``RAPIDAPI_HOST`` environment variables.
     """
 
     def __init__(
@@ -63,7 +61,13 @@ class EconomicCalendarClient:
                 "(get a free key at https://economic-calendar.net/)."
             )
 
-        host = rapidapi_host or os.environ.get("RAPIDAPI_HOST") or DEFAULT_RAPIDAPI_HOST
+        host = rapidapi_host or os.environ.get("RAPIDAPI_HOST")
+        if not host:
+            raise ValueError(
+                "API host required. Pass rapidapi_host=... or set RAPIDAPI_HOST "
+                "(shown in the RapidAPI code snippets, e.g. YOUR_API_HOST.p.rapidapi.com)."
+            )
+        host = host.replace("https://", "").replace("http://", "").strip("/")
         self.rapidapi_host = host
         self.base_url = f"https://{host}"
         self.timeout = timeout

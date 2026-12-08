@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Print today's high-impact economic events (USD/EUR).
 
-Requires RAPIDAPI_KEY in the environment (or pass --api-key).
+Requires RAPIDAPI_KEY and RAPIDAPI_HOST in the environment.
 """
 
 from __future__ import annotations
@@ -19,8 +19,7 @@ def main() -> int:
     parser.add_argument("--lang", default="en")
     args = parser.parse_args()
     if not args.api_key:
-        print("Set RAPIDAPI_KEY or pass --api-key", file=sys.stderr)
-        print("Set RAPIDAPI_KEY or pass --api-key", file=sys.stderr)
+        print("Set RAPIDAPI_KEY and RAPIDAPI_HOST (or pass --api-key)", file=sys.stderr)
         return 1
 
     with EconomicCalendarClient(api_key=args.api_key) as client:

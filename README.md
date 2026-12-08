@@ -13,14 +13,17 @@ pip install git+https://github.com/econpulsedevs/economic-calendar-python.git
 
 ## Quick start
 
+Copy your key and host from the RapidAPI code snippets panel:
+
 ```bash
 export RAPIDAPI_KEY="your-rapidapi-key"
+export RAPIDAPI_HOST="YOUR_API_HOST.p.rapidapi.com"
 ```
 
 ```python
 from economic_calendar import EconomicCalendarClient
 
-client = EconomicCalendarClient()  # reads RAPIDAPI_KEY
+client = EconomicCalendarClient()  # reads RAPIDAPI_KEY and RAPIDAPI_HOST
 
 page = client.filter_events(
     date="today",
@@ -39,7 +42,7 @@ for event in page["data"]:
     )
 ```
 
-Or pass the key directly: `EconomicCalendarClient(api_key="...")`.
+Or pass them directly: `EconomicCalendarClient(api_key="...", rapidapi_host="...")`.
 
 ## Filters
 
