@@ -11,7 +11,7 @@ Python client for the [EconPulse Economic Calendar API](https://economic-calenda
 ## Install
 
 ```bash
-pip install git+https://github.com/econpulsedevs/economic-calendar-python.git
+pip install economic-calendar
 ```
 
 ## Quick start
