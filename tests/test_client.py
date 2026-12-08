@@ -8,6 +8,7 @@ import pytest
 import responses
 
 from economic_calendar import (
+    DEFAULT_RAPIDAPI_HOST,
     BadRequestError,
     EconomicCalendarClient,
     ForbiddenError,
@@ -17,7 +18,7 @@ from economic_calendar import (
     surprise_pct,
 )
 
-HOST = "multilingual-economic-calendar-api-by-truedata.p.rapidapi.com"
+HOST = DEFAULT_RAPIDAPI_HOST
 BASE = f"https://{HOST}"
 
 
