@@ -19,7 +19,7 @@ def main() -> int:
     parser.add_argument("--limit", type=int, default=12)
     args = parser.parse_args()
     if not args.api_key:
-        print("Set RAPIDAPI_KEY and RAPIDAPI_HOST (or pass --api-key)", file=sys.stderr)
+        print("Set RAPIDAPI_KEY or pass --api-key", file=sys.stderr)
         return 1
 
     with EconomicCalendarClient(api_key=args.api_key) as client:

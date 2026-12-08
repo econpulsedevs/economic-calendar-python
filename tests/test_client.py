@@ -17,13 +17,13 @@ from economic_calendar import (
     surprise_pct,
 )
 
-HOST = "example-host.p.rapidapi.com"
+HOST = "multilingual-economic-calendar-api-by-truedata.p.rapidapi.com"
 BASE = f"https://{HOST}"
 
 
 @pytest.fixture
 def client() -> EconomicCalendarClient:
-    return EconomicCalendarClient(api_key="test-key", rapidapi_host=HOST)
+    return EconomicCalendarClient(api_key="test-key")
 
 
 @responses.activate

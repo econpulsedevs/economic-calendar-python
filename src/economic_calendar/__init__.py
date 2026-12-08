@@ -4,7 +4,7 @@ Docs: https://economic-calendar.net/docs/
 Site: https://economic-calendar.net/
 """
 
-from .client import EconomicCalendarClient
+from .client import EconomicCalendarClient, DEFAULT_RAPIDAPI_HOST
 from .exceptions import (
     EconomicCalendarError,
     AuthenticationError,
@@ -18,6 +18,7 @@ from .utils import surprise, surprise_pct, group_by_day, dedupe_multilang
 
 __all__ = [
     "EconomicCalendarClient",
+    "DEFAULT_RAPIDAPI_HOST",
     "EconomicCalendarError",
     "AuthenticationError",
     "ForbiddenError",
