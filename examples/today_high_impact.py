@@ -2,7 +2,6 @@
 """Print today's high-impact economic events (USD/EUR).
 
 Requires RAPIDAPI_KEY in the environment (or pass --api-key).
-Product site: https://economic-calendar.net/
 """
 
 from __future__ import annotations
@@ -21,7 +20,7 @@ def main() -> int:
     args = parser.parse_args()
     if not args.api_key:
         print("Set RAPIDAPI_KEY or pass --api-key", file=sys.stderr)
-        print("RapidAPI key required - see https://economic-calendar.net/", file=sys.stderr)
+        print("Set RAPIDAPI_KEY or pass --api-key", file=sys.stderr)
         return 1
 
     with EconomicCalendarClient(api_key=args.api_key) as client:
@@ -44,8 +43,6 @@ def main() -> int:
             f"{event.get('short_name')}  "
             f"A={event.get('actual')} F={event.get('forecast')} P={event.get('previous')}"
         )
-    print()
-    print("Powered by EconPulse — https://economic-calendar.net/")
     return 0
 
 

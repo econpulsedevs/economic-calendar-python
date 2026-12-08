@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Minimal weekly calendar module: metadata + week fetch + day grouping.
 
-Copy/adapt this pattern into a dashboard or broker widget.
-Product site: https://economic-calendar.net/
+Fetch the current week and group events by day.
 """
 
 from __future__ import annotations
@@ -23,7 +22,7 @@ def main() -> int:
     parser.add_argument("--api-key", default=os.environ.get("RAPIDAPI_KEY"))
     args = parser.parse_args()
     if not args.api_key:
-        print("Set RAPIDAPI_KEY (see https://economic-calendar.net/docs/)", file=sys.stderr)
+        print("Set RAPIDAPI_KEY or pass --api-key", file=sys.stderr)
         return 1
 
     with EconomicCalendarClient(api_key=args.api_key) as client:
@@ -57,7 +56,6 @@ def main() -> int:
             )
         print()
 
-    print("Embed docs: https://economic-calendar.net/docs/")
     return 0
 
 

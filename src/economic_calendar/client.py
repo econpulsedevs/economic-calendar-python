@@ -1,8 +1,4 @@
-"""HTTP client for the EconPulse Economic Calendar API (legacy / general calendar).
-
-Requests go through RapidAPI.
-This covers the general calendar endpoints, not `/economic-events/trader/`.
-"""
+"""HTTP client for the EconPulse Economic Calendar API (via RapidAPI)."""
 
 from __future__ import annotations
 

@@ -59,8 +59,6 @@ def main() -> int:
             f"{row.get('date')}  actual={row.get('actual')}  "
             f"forecast={row.get('forecast')}  surprise={s} ({sp_txt})"
         )
-    print()
-    print("Docs: https://economic-calendar.net/docs/")
     return 0
 
 

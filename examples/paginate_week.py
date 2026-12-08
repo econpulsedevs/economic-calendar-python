@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Paginate through the current week's high/medium events and count by day.
 
-Docs: https://economic-calendar.net/docs/
 """
 
 from __future__ import annotations
@@ -38,8 +37,6 @@ def main() -> int:
     print(f"Total events: {len(rows)}")
     for day, items in by_day.items():
         print(f"  {day}: {len(items)}")
-    print()
-    print("API docs: https://economic-calendar.net/docs/")
     return 0
 
 
