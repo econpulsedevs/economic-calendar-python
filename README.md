@@ -2,8 +2,11 @@
 
 Python client for the [EconPulse Economic Calendar API](https://economic-calendar.net/): macro events (NFP, CPI, GDP, rates) with `actual` / `forecast` / `previous`, importance levels, 23+ languages, and cursor pagination.
 
-- API docs: [economic-calendar.net/docs](https://economic-calendar.net/docs/)
-- Get an API key: [RapidAPI](https://rapidapi.com/siavashmoh/api/multilingual-economic-calendar-api-by-truedata)
+| | |
+|---|---|
+| **Product** | [economic-calendar.net](https://economic-calendar.net/) |
+| **API docs** | [economic-calendar.net/docs](https://economic-calendar.net/docs/) |
+| **Get an API key** | [RapidAPI](https://rapidapi.com/siavashmoh/api/multilingual-economic-calendar-api-by-truedata) |
 
 ## Install
 
